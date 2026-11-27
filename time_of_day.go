@@ -37,10 +37,14 @@ func (t TimeOfDay) String() string {
 // z. B. 15:30 für 14:00 und 1:30 h oder 10:15 für 9:45 und 0:30 h.
 // Die Minute des Ergebnisses liegt immer zwischen `0` und `59`.
 // Die Methode geht davon aus, dass das Ergebnis vor Mitternacht liegt.
-//
-// TODO
 func (t TimeOfDay) Add(d Duration) TimeOfDay {
-	return TimeOfDay{}
+	// Hinweis:
+	// Rechnen Sie die Uhrzeit und die Dauer jeweils in Minuten um
+	// und addieren Sie beide. Aus der Summe erhalten Sie mit `/ 60`
+	// die Stunden und mit `% 60` die übrigen Minuten.
+
+	minutes := t.Hour*60 + t.Minute + d.Hours*60 + d.Minutes
+	return NewTimeOfDay(minutes/60, minutes%60)
 }
 
 // Ein neuer Wert statt einer Änderung:
@@ -52,10 +56,16 @@ func (t TimeOfDay) Add(d Duration) TimeOfDay {
 
 // Before liefert `true`, wenn die Uhrzeit `t` vor der Uhrzeit `other` liegt,
 // z. B. 9:45 vor 10:15. Für zwei gleiche Uhrzeiten liefert sie `false`.
-//
-// TODO
 func (t TimeOfDay) Before(other TimeOfDay) bool {
-	return false
+	// Hinweis:
+	// Vergleichen Sie zuerst die Stunden. Nur wenn sie gleich sind,
+	// entscheiden die Minuten. Alternativ können Sie beide Uhrzeiten
+	// in Minuten umrechnen und die Zahlen vergleichen.
+
+	if t.Hour != other.Hour {
+		return t.Hour < other.Hour
+	}
+	return t.Minute < other.Minute
 }
 
 // Structs vergleichen:

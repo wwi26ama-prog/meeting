@@ -8,6 +8,7 @@ package meeting
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -74,27 +75,50 @@ func (m Meeting) String() string {
 
 // End liefert die Uhrzeit, zu der das Meeting endet,
 // z. B. 15:30 für ein Meeting, das um 14:00 beginnt und 1:30 h dauert.
-//
-// TODO
 func (m Meeting) End() TimeOfDay {
-	return TimeOfDay{}
+	// Hinweis:
+	// Der Beginn des Meetings ist eine Uhrzeit vom Typ `TimeOfDay`,
+	// und für eine Uhrzeit gibt es schon die Methode `Add`.
+
+	return m.Start.Add(m.Duration)
 }
 
 // Overlaps liefert `true`, wenn sich die Meetings `m` und `other` überschneiden:
 // Sie finden am selben Tag statt, und es gibt eine Zeit, zu der beide laufen.
 // Endet ein Meeting genau dann, wenn das andere beginnt, überschneiden sie sich
 // nicht. Die Teilnehmenden spielen keine Rolle.
-//
-// TODO
 func (m Meeting) Overlaps(other Meeting) bool {
-	return false
+	// Hinweis:
+	// Zeichnen Sie die Meetings als Strecken auf einem Zeitstrahl, auch ein
+	// Meeting, das ganz in einem anderen liegt. Einfacher als alle Fälle einer
+	// Überschneidung sind die Fälle ohne: Wann liegen zwei Meetings am selben
+	// Tag nebeneinander? Die Methoden `End` und `Before` helfen beim Vergleich,
+	// zwei Daten vergleichen Sie mit `==`.
+
+	return m.Date == other.Date && m.Start.Before(other.End()) && other.Start.Before(m.End())
+	// Anmerkung:
+	// Zwei Bedingungen genügen:
+	// Am selben Tag überschneiden sich zwei Meetings nicht, wenn `m` endet,
+	// bevor `other` beginnt, oder umgekehrt, jeweils einschließlich
+	// "genau dann". Die Verneinung davon ist: Jedes Meeting beginnt,
+	// bevor das andere endet. Das deckt alle Fälle einer Überschneidung ab,
+	// auch ein Meeting, das ganz in einem anderen liegt. Weil `Before` für
+	// gleiche Uhrzeiten `false` liefert, überschneiden sich zwei Meetings nicht,
+	// wenn eines genau dann endet, wenn das andere beginnt.
 }
 
 // AddParticipant fügt die Person `p` zu den Teilnehmenden des Meetings hinzu.
 // Nimmt sie schon teil, ändert sich nichts.
-//
-// TODO
 func (m *Meeting) AddParticipant(p Person) {
+	// Hinweis:
+	// Mit `append` hängen Sie eine Person an die Liste `m.Participants` an.
+	// Zwei Personen sind mit `==` gleich, wenn Name und E-Mail-Adresse gleich sind.
+	// Ob die Liste eine Person schon enthält, prüfen Sie mit einer Schleife
+	// oder mit der Funktion `slices.Contains` aus der Standardbibliothek.
+
+	if !slices.Contains(m.Participants, p) {
+		m.Participants = append(m.Participants, p)
+	}
 }
 
 // Ein Zeiger als Empfänger:
