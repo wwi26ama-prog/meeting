@@ -40,6 +40,11 @@ func (t TimeOfDay) String() string {
 //
 // TODO
 func (t TimeOfDay) Add(d Duration) TimeOfDay {
+	// Hinweis:
+	// Rechnen Sie die Uhrzeit und die Dauer jeweils in Minuten um
+	// und addieren Sie beide. Aus der Summe erhalten Sie mit `/ 60`
+	// die Stunden und mit `% 60` die übrigen Minuten.
+
 	return TimeOfDay{}
 }
 
@@ -55,6 +60,11 @@ func (t TimeOfDay) Add(d Duration) TimeOfDay {
 //
 // TODO
 func (t TimeOfDay) Before(other TimeOfDay) bool {
+	// Hinweis:
+	// Vergleichen Sie zuerst die Stunden. Nur wenn sie gleich sind,
+	// entscheiden die Minuten. Alternativ können Sie beide Uhrzeiten
+	// in Minuten umrechnen und die Zahlen vergleichen.
+
 	return false
 }
 

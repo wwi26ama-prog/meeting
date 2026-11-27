@@ -77,6 +77,10 @@ func (m Meeting) String() string {
 //
 // TODO
 func (m Meeting) End() TimeOfDay {
+	// Hinweis:
+	// Der Beginn des Meetings ist eine Uhrzeit vom Typ `TimeOfDay`,
+	// und für eine Uhrzeit gibt es schon die Methode `Add`.
+
 	return TimeOfDay{}
 }
 
@@ -87,6 +91,13 @@ func (m Meeting) End() TimeOfDay {
 //
 // TODO
 func (m Meeting) Overlaps(other Meeting) bool {
+	// Hinweis:
+	// Zeichnen Sie die Meetings als Strecken auf einem Zeitstrahl, auch ein
+	// Meeting, das ganz in einem anderen liegt. Einfacher als alle Fälle einer
+	// Überschneidung sind die Fälle ohne: Wann liegen zwei Meetings am selben
+	// Tag nebeneinander? Die Methoden `End` und `Before` helfen beim Vergleich,
+	// zwei Daten vergleichen Sie mit `==`.
+
 	return false
 }
 
@@ -95,6 +106,11 @@ func (m Meeting) Overlaps(other Meeting) bool {
 //
 // TODO
 func (m *Meeting) AddParticipant(p Person) {
+	// Hinweis:
+	// Mit `append` hängen Sie eine Person an die Liste `m.Participants` an.
+	// Zwei Personen sind mit `==` gleich, wenn Name und E-Mail-Adresse gleich sind.
+	// Ob die Liste eine Person schon enthält, prüfen Sie mit einer Schleife
+	// oder mit der Funktion `slices.Contains` aus der Standardbibliothek.
 }
 
 // Ein Zeiger als Empfänger:
